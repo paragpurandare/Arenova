@@ -203,7 +203,7 @@ jobs:
         name: Deploy to Cloud Linux VM
         needs: build-and-push-images
         runs-on: ubuntu-latest
-        if: ${{ vars.SERVER_HOST != '' || secrets.SERVER_HOST != '' }}
+        if: ${{ vars.SERVER_HOST != '' }}
 
         steps:
             - name: Checkout Code (for compose files)
