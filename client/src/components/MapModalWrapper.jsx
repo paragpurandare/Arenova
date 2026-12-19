@@ -7,8 +7,8 @@ import OlaMap from './OlaMap';
  * It keeps the map alive in the background so it remembers your pin location when hidden.
  */
 const MapModalWrapper = ({ onLocationSelected, mapStyle, defaultLat = 18.651710, defaultLng = 73.749372 }) => {
-    // Stores the latitude and longitude found by the browser's GPS
-    const [browserCoords, setBrowserCoords] = useState(null);
+    // Stores the latitude and longitude (starts with robust default coordinates)
+    const [browserCoords, setBrowserCoords] = useState({ lat: defaultLat, lng: defaultLng });
 
     // Tracks if the map is currently visible on the screen (true) or hidden (false)
     const [isOpen, setIsOpen] = useState(false);
@@ -24,37 +24,32 @@ const MapModalWrapper = ({ onLocationSelected, mapStyle, defaultLat = 18.651710,
             return;
         }
 
-        // If the map was already created before, just show it again. Don't fetch GPS or run APIs again.
-        if (hasInitialized) {
-            setIsOpen(true);
-            return;
-        }
+        // Instantly open the map without hanging on GPS
+        setIsOpen(true);
 
-        // If the browser doesn't support location tracking, use the default backup coordinates
-        if (!navigator.geolocation) {
-            setBrowserCoords({ lat: defaultLat, lng: defaultLng }); // Use default location
-            setHasInitialized(true);                                // Mark map as ready
-            setIsOpen(true);                                        // Show the map layout
-            return;
-        }
-
-        // Ask the user's browser/phone for their live GPS location right now
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                // If the user says YES to location sharing, save their actual coordinates
-                const coords = { lat: position.coords.latitude, lng: position.coords.longitude };
-                setBrowserCoords(coords);                               // Save coordinates to load the map here
-                setHasInitialized(true);                                // Build the map in the background
-                setIsOpen(true);                                        // Open the map on screen
-                onLocationSelected(coords.lat, coords.lng);             // Tell AddClub.jsx to fetch the address text
-            },
-            () => {
-                // If the user says NO or GPS fails, safely use the default backup coordinates instead
-                setBrowserCoords({ lat: defaultLat, lng: defaultLng }); // Use default location
-                setHasInitialized(true);                                // Build the map in the background
-                setIsOpen(true);                                        // Open the map on screen
+        if (!hasInitialized) {
+            setHasInitialized(true);
+            if (onLocationSelected) {
+                onLocationSelected(defaultLat, defaultLng);
             }
-        );
+
+            // Attempt live GPS refinement in background with strict 4s timeout
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const coords = { lat: position.coords.latitude, lng: position.coords.longitude };
+                        setBrowserCoords(coords);
+                        if (onLocationSelected) {
+                            onLocationSelected(coords.lat, coords.lng);
+                        }
+                    },
+                    (err) => {
+                        console.warn("Geolocation fallback to default coords:", err);
+                    },
+                    { timeout: 4000, enableHighAccuracy: false, maximumAge: 60000 }
+                );
+            }
+        }
     };
 
     return (

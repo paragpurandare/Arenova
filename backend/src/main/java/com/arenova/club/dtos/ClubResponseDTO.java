@@ -26,4 +26,9 @@ public class ClubResponseDTO {
 	// clubs the same way it already does for the customer nearby list.
 	private BigDecimal latitude;
 	private BigDecimal longitude;
+
+	private Long managerId;
+	private String managerName;
+	private String managerEmail;
+	private String managerPhone;
 }

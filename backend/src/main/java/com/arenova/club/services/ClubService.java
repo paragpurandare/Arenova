@@ -14,6 +14,7 @@ import com.arenova.club.dtos.NearbyClubResponseDTO;
 import com.arenova.club.entities.Club;
 import com.arenova.club.enums.ClubStatus;
 import com.arenova.club.repository.ClubRepository;
+import com.arenova.club.repository.ClubManagerRepository;
 import com.arenova.common.Exceptions.ResourceNotFoundException;
 import com.arenova.user.entities.User;
 import com.arenova.user.repository.UserRepositroy;
@@ -27,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 public class ClubService {
 	
 	private final ClubRepository clubRepo;
+	private final ClubManagerRepository clubManagerRepo;
 	private final UserRepositroy userRepo;
 	private final ModelMapper modelMapper;
 	
@@ -133,7 +135,24 @@ public class ClubService {
 		dto.setLongitude(club.getLongitude());
 
 		if (club.getOwner() != null) {
-			dto.setOwnerFirstName(club.getOwner().getFirstName() + " " + club.getOwner().getLastName());
+			dto.setOwnerFirstName(club.getOwner().getFirstName() + " " + (club.getOwner().getLastName() != null ? club.getOwner().getLastName() : ""));
+		}
+
+		try {
+			if (club.getId() != null) {
+				clubManagerRepo.findActiveByClubId(club.getId()).ifPresent(cm -> {
+					if (cm.getManager() != null) {
+						dto.setManagerId(cm.getManager().getId());
+						String first = cm.getManager().getFirstName() != null ? cm.getManager().getFirstName() : "";
+						String last = cm.getManager().getLastName() != null ? cm.getManager().getLastName() : "";
+						String name = (first + " " + last).trim();
+						dto.setManagerName(name.isEmpty() ? cm.getManager().getEmail() : name);
+						dto.setManagerEmail(cm.getManager().getEmail());
+						dto.setManagerPhone(cm.getManager().getPhone());
+					}
+				});
+			}
+		} catch (Exception ignored) {
 		}
 
 		return dto;

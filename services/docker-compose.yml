@@ -179,15 +179,15 @@ services:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
 
       # JWT
-      JWT_SECRET: ${JWT_SECRET}
+      JWT_SECRET: ${JWT_SECRET:-arenova-sports-ecosystem-super-secret-signing-key-change-me-in-prod}
       JWT_EXPIRATION: 86400000
 
       # CORS
       APP_CORS_ALLOWED_ORIGINS: "*"
 
       # Razorpay
-      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
-      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_TNgeJ4aFplby0L}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-test_secret}
 
     depends_on:
       mysql:
@@ -220,6 +220,24 @@ services:
       - payment-service
       - booking-service
       - monolith-service
+
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # FRONTEND (CLIENT)
+  # =========================================================
+
+  client:
+    image: arenova-client:latest
+    container_name: arenova-client
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - api-gateway
 
     networks:
       - arenova-network

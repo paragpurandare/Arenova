@@ -16,19 +16,18 @@ import { useAuth } from "../context/AuthContext";
 import { createClub } from "../services/clubService";
 
 const AddClub = ({ embedded = false, onSuccess }) => {
-    // Stores all form values. Location fields are populated by the map's
-    // reverse-geocode callback and shown as read-only inputs.
+    // Stores all form values with robust initial location defaults
     const [form, setForm] = useState({
         clubName: "",
         description: "",
-        basePrice: "",
-        lat: "",
-        lng: "",
-        address: "",
-        city: "",
-        state: "",
-        country: "",
-        pincode: "",
+        basePrice: "350",
+        lat: "18.651710",
+        lng: "73.749372",
+        address: "Ravet, Pimpri-Chinchwad, Pune",
+        city: "Pune",
+        state: "Maharashtra",
+        country: "India",
+        pincode: "411044",
         placeId: "",
         imageUrl: "",
         managementType: "SELF",
@@ -62,17 +61,23 @@ const AddClub = ({ embedded = false, onSuccess }) => {
 
             setForm((prev) => ({
                 ...prev,
-                lat: lat.toFixed(6),
-                lng: lng.toFixed(6),
-                address: primaryResult?.formatted_address || "",
-                city,
-                state,
-                country,
-                pincode,
-                placeId: primaryResult?.place_id || "",
+                lat: Number(lat).toFixed(6),
+                lng: Number(lng).toFixed(6),
+                address: primaryResult?.formatted_address || prev.address,
+                city: city || prev.city,
+                state: state || prev.state,
+                country: country || prev.country,
+                pincode: pincode || prev.pincode,
+                placeId: primaryResult?.place_id || prev.placeId,
             }));
         } catch (err) {
             console.error("Geocoding fetch failure:", err);
+            // Even if geocoding network fails, still update coordinates
+            setForm((prev) => ({
+                ...prev,
+                lat: Number(lat).toFixed(6),
+                lng: Number(lng).toFixed(6),
+            }));
         }
     };
 
@@ -101,23 +106,17 @@ const AddClub = ({ embedded = false, onSuccess }) => {
         const payload = {
             name: form.clubName,
             description: form.description,
-            latitude: parseFloat(form.lat) || null,
-            longitude: parseFloat(form.lng) || null,
-            address: form.address,
-            city: form.city,
-            state: form.state,
-            country: form.country,
-            pincode: form.pincode,
+            latitude: parseFloat(form.lat) || 18.651710,
+            longitude: parseFloat(form.lng) || 73.749372,
+            address: form.address || "Pune, Maharashtra",
+            city: form.city || "Pune",
+            state: form.state || "Maharashtra",
+            country: form.country || "India",
+            pincode: form.pincode || "411044",
             placeId: form.placeId,
             imageUrl: form.imageUrl || "https://images.pexels.com/photos/209977/pexels-photo-209977.jpeg",
-            basePrice: Number(form.basePrice) || 0,
+            basePrice: Number(form.basePrice) || 350,
             ownerId,
-            isSelfManaged: form.managementType === "SELF",
-            manager: form.managementType === "MANAGER" ? {
-                name: form.managerName,
-                email: form.managerEmail,
-                phone: form.managerPhone,
-            } : null,
         };
 
         try {
@@ -132,9 +131,13 @@ const AddClub = ({ embedded = false, onSuccess }) => {
         }
     };
 
-    // ─── Read-only location input factory ────────────────────────────────────
-    const readOnlyInput = (placeholder, value) => (
-        <Input placeholder={placeholder} value={value} readOnly style={{ background: "#f5f4f0", color: "#888" }} />
+    // Editable location input factory that allows manual typing or map auto-fill
+    const editableLocationInput = (field, placeholder, value) => (
+        <Input
+            placeholder={placeholder}
+            value={value}
+            onChange={(e) => setForm((prev) => ({ ...prev, [field]: e.target.value }))}
+        />
     );
 
     // The form fields are shared between standalone and embedded modes.
@@ -157,7 +160,7 @@ const AddClub = ({ embedded = false, onSuccess }) => {
                 />
             </Field>
 
-            <Field label="Base Price (per hour)">
+            <Field label="Base Price (₹ per hour)">
                 <Input
                     type="number"
                     placeholder="350"
@@ -166,107 +169,41 @@ const AddClub = ({ embedded = false, onSuccess }) => {
                 />
             </Field>
 
-            {/* ─── Management type selector ─── */}
-            <Field label="Management Type">
-                <div style={{ display: "flex", gap: "10px" }}>
-                    <button
-                        type="button"
-                        onClick={() => setForm({ ...form, managementType: "SELF" })}
-                        style={{
-                            flex: 1, padding: "10px", borderRadius: "10px",
-                            border: form.managementType === "SELF" ? "2px solid #1D9E75" : "1.5px solid #e5e4e7",
-                            background: form.managementType === "SELF" ? "#E1F5EE" : "#fff",
-                            color: form.managementType === "SELF" ? "#1D9E75" : "#555",
-                            fontWeight: 600, fontSize: "13px", cursor: "pointer",
-                        }}
-                    >
-                        👤 Self Managed
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setForm({ ...form, managementType: "MANAGER" })}
-                        style={{
-                            flex: 1, padding: "10px", borderRadius: "10px",
-                            border: form.managementType === "MANAGER" ? "2px solid #1D9E75" : "1.5px solid #e5e4e7",
-                            background: form.managementType === "MANAGER" ? "#E1F5EE" : "#fff",
-                            color: form.managementType === "MANAGER" ? "#1D9E75" : "#555",
-                            fontWeight: 600, fontSize: "13px", cursor: "pointer",
-                        }}
-                    >
-                        👔 Assign Manager
-                    </button>
-                </div>
-            </Field>
-
-            {/* ─── Conditional manager fields ─── */}
-            {form.managementType === "MANAGER" && (
-                <div style={{ background: "#faf9f6", padding: "16px", borderRadius: "12px", border: "1px solid #f0ede6", marginBottom: "16px" }}>
-                    <div style={{ fontSize: "12px", fontWeight: 700, color: "#3a3a3a", marginBottom: "10px" }}>
-                        Manager Information
-                    </div>
-                    <Field label="Manager Full Name" required>
-                        <Input
-                            placeholder="Full name"
-                            value={form.managerName}
-                            onChange={(e) => setForm({ ...form, managerName: e.target.value })}
-                            required={form.managementType === "MANAGER"}
-                        />
-                    </Field>
-                    <div style={{ display: "flex", gap: "10px" }}>
-                        <Field label="Email" required>
-                            <Input
-                                type="email"
-                                placeholder="manager@club.com"
-                                value={form.managerEmail}
-                                onChange={(e) => setForm({ ...form, managerEmail: e.target.value })}
-                                required={form.managementType === "MANAGER"}
-                            />
-                        </Field>
-                        <Field label="Phone">
-                            <Input
-                                type="tel"
-                                placeholder="9876543210"
-                                value={form.managerPhone}
-                                onChange={(e) => setForm({ ...form, managerPhone: e.target.value })}
-                            />
-                        </Field>
-                    </div>
-                </div>
-            )}
-
             {/* ─── Map integration ─── */}
-            <Field label="Club Location">
+            <Field label="Club Location (Interactive Ola Map)">
                 <MapModalWrapper onLocationSelected={handleLocationUpdate} />
             </Field>
 
-            {/* ─── Read-only coordinates ─── */}
+            {/* ─── Coordinates ─── */}
             <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
                 <div style={{ flex: 1 }}>
-                    <Field label="Latitude">{readOnlyInput("Latitude", form.lat)}</Field>
+                    <Field label="Latitude">{editableLocationInput("lat", "18.651710", form.lat)}</Field>
                 </div>
                 <div style={{ flex: 1 }}>
-                    <Field label="Longitude">{readOnlyInput("Longitude", form.lng)}</Field>
+                    <Field label="Longitude">{editableLocationInput("lng", "73.749372", form.lng)}</Field>
                 </div>
             </div>
 
-            {/* ─── Read-only address fields ─── */}
+            {/* ─── Address fields ─── */}
             <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
                 <div style={{ flex: 1 }}>
-                    <Field label="City">{readOnlyInput("City", form.city)}</Field>
+                    <Field label="City">{editableLocationInput("city", "City (e.g. Pune)", form.city)}</Field>
                 </div>
                 <div style={{ flex: 1 }}>
-                    <Field label="Pincode">{readOnlyInput("Pincode", form.pincode)}</Field>
+                    <Field label="Pincode">{editableLocationInput("pincode", "Pincode (e.g. 411044)", form.pincode)}</Field>
                 </div>
             </div>
             <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
                 <div style={{ flex: 1 }}>
-                    <Field label="State">{readOnlyInput("State", form.state)}</Field>
+                    <Field label="State">{editableLocationInput("state", "State", form.state)}</Field>
                 </div>
                 <div style={{ flex: 1 }}>
-                    <Field label="Country">{readOnlyInput("Country", form.country)}</Field>
+                    <Field label="Country">{editableLocationInput("country", "Country", form.country)}</Field>
                 </div>
             </div>
-            <Field label="Full Address">{readOnlyInput("Full Address", form.address)}</Field>
+            <Field label="Full Address">
+                {editableLocationInput("address", "Full Address / Street Landmark", form.address)}
+            </Field>
 
             {/* ─── Feedback message ─── */}
             {feedback && (

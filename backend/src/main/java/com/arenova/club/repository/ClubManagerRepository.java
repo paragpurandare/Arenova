@@ -13,6 +13,10 @@ public interface ClubManagerRepository extends JpaRepository<ClubManager, Long> 
 	@Query("SELECT cm FROM ClubManager cm JOIN FETCH cm.club c LEFT JOIN FETCH c.owner WHERE cm.manager.id = :managerId AND cm.active = true")
     Optional<ClubManager> findByManager_IdAndActiveTrue(Long managerId);
 
+    /** Find the active ClubManager record for the given club id, with manager loaded. */
+	@Query("SELECT cm FROM ClubManager cm JOIN FETCH cm.manager m WHERE cm.club.id = :clubId AND cm.active = true")
+    Optional<ClubManager> findActiveByClubId(Long clubId);
+
     /** Any existing assignment row for this club (active or not) - club_id is unique. */
     Optional<ClubManager> findByClub_Id(Long clubId);
 

@@ -77,7 +77,7 @@ export default function OwnerDashboard({ tab: activeTab, setTab }) {
 
       {/* Add Club modal */}
       <Modal open={showAddClub} onClose={() => setShowAddClub(false)} title="Register New Club" size="lg">
-        <AddClub embedded />
+        <AddClub embedded onSuccess={() => { setShowAddClub(false); loadClubs(); }} />
       </Modal>
 
       {/* Assign Manager modal */}
@@ -300,7 +300,7 @@ function ClubsTab({ clubs, loading, error, onRefresh, onAssign }) {
 }
 
 // ─── MANAGERS TAB ───────────────────────────────────────────────────────────
-function ManagersTab() {
+function ManagersTab({ clubs = [] }) {
   const [managers, setManagers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -324,14 +324,21 @@ function ManagersTab() {
         <div key={m.id} style={{ background: "#fff", borderRadius: "16px", border: "1px solid #f0ede6", padding: "20px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
             <div style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#E1F5EE", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px", fontWeight: 700, color: "#1D9E75" }}>
-              {m.name.charAt(0)}
+              {(m.name || m.email || "M").charAt(0).toUpperCase()}
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: "15px" }}>{m.name}</div>
               <div style={{ fontSize: "12px", color: "#888" }}>{m.email}</div>
             </div>
           </div>
-          <div style={{ fontSize: "13px", color: "#888" }}>Phone: {m.phone || "—"}</div>
+          <div style={{ fontSize: "13px", color: "#888", marginBottom: "8px" }}>Phone: {m.phone || "—"}</div>
+          <div style={{ fontSize: "13px", color: "#555", paddingTop: "10px", borderTop: "1px solid #f0ede6" }}>
+            {clubs.find((c) => c.managerId === m.id || (c.managerName && c.managerName === m.name)) ? (
+              <span>🏟️ Managing: <strong style={{ color: "#08060d" }}>{clubs.find((c) => c.managerId === m.id || (c.managerName && c.managerName === m.name)).name}</strong></span>
+            ) : (
+              <span style={{ color: "#888" }}>⚪ Available for assignment</span>
+            )}
+          </div>
         </div>
       ))}
     </div>

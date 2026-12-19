@@ -1,0 +1,222 @@
+services:
+
+  # =========================================================
+  # EUREKA SERVER
+  # =========================================================
+
+  eureka-server:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/eureka-server:latest
+    container_name: arenova-eureka-server
+    restart: unless-stopped
+    ports:
+      - "8761:8761"
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # MYSQL (Persistent Volume)
+  # =========================================================
+
+  mysql:
+    image: mysql:8.4
+    container_name: arenova-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-paragpurandare2003}
+      MYSQL_USER: ${MYSQL_USER:-parag}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-paragpurandare2003}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    networks:
+      - arenova-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+
+  # =========================================================
+  # SLOT SERVICE
+  # =========================================================
+
+  slot-service:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/slot-service:latest
+    container_name: arenova-slot-service
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/arenova_slot_DB?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-parag}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-paragpurandare2003}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # RENTAL SERVICE
+  # =========================================================
+
+  rental-service:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/rental-service:latest
+    container_name: arenova-rental-service
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/arenova_rental_DB?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-parag}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-paragpurandare2003}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # PAYMENT SERVICE
+  # =========================================================
+
+  payment-service:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/payment-service:latest
+    container_name: arenova-payment-service
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/arenova_payment_DB?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-parag}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-paragpurandare2003}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # BOOKING SERVICE
+  # =========================================================
+
+  booking-service:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/booking-service:latest
+    container_name: arenova-booking-service
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/arenova_booking_DB?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-parag}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-paragpurandare2003}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # MONOLITH
+  # =========================================================
+
+  monolith-service:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/monolith-service:latest
+    container_name: arenova-monolith-service
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/arenovaDB?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-parag}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-paragpurandare2003}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-arenova-sports-ecosystem-super-secret-signing-key-change-me-in-prod}
+      JWT_EXPIRATION: 86400000
+      APP_CORS_ALLOWED_ORIGINS: "*"
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_TNgeJ4aFplby0L}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-test_secret}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # API GATEWAY
+  # =========================================================
+
+  api-gateway:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/api-gateway:latest
+    container_name: arenova-api-gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JWT_SECRET: ${JWT_SECRET:-arenova-sports-ecosystem-super-secret-signing-key-change-me-in-prod}
+    depends_on:
+      - eureka-server
+      - slot-service
+      - rental-service
+      - payment-service
+      - booking-service
+      - monolith-service
+    networks:
+      - arenova-network
+
+
+  # =========================================================
+  # FRONTEND (CLIENT NGINX)
+  # =========================================================
+
+  client:
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${GITHUB_REPOSITORY:-paragpurandare/arenova}/client:latest
+    container_name: arenova-client
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - arenova-network
+
+
+# =========================================================
+# VOLUMES
+# =========================================================
+
+volumes:
+  mysql_data:
+
+
+# =========================================================
+# NETWORK
+# =========================================================
+
+networks:
+  arenova-network:
+    driver: bridge

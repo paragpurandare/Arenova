@@ -20,6 +20,6 @@ public interface UserRepositroy extends JpaRepository<User, Long> {
 
 	boolean existsByPhone(String phone);
 
-	Optional<User> findByRole(UserRole roleManager);
+	List<User> findByRole(UserRole roleManager);
 
 }

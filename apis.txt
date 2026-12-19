@@ -1,0 +1,172 @@
+backend\src\main\java\com\arenova\admin\controllers\AdminClubController.java:26:@RestController
+backend\src\main\java\com\arenova\admin\controllers\AdminClubController.java:36:	@GetMapping
+backend\src\main\java\com\arenova\admin\controllers\AdminClubController.java:49:	public ResponseEntity<?> updateClubStatus(@PathVariable Long id, @Valid @RequestBody ClubStatusUpdateDTO dto) {
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:24:@RestController
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:31:    @PostMapping
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:39:            @PathVariable Long id,
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:46:    public ResponseEntity<ApiResponse> cancelBooking(@PathVariable Long id) {
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:51:    @GetMapping("/{id}")
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:52:    public ResponseEntity<BookingResponseDTO> getBooking(@PathVariable Long id) {
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:57:    @GetMapping("/user/{userId}")
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:58:    public ResponseEntity<List<BookingResponseDTO>> getBookingsByUser(@PathVariable Long userId) {
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:63:    @GetMapping("/club/{clubId}")
+backend\src\main\java\com\arenova\booking\controllers\BookingController.java:64:    public ResponseEntity<List<BookingResponseDTO>> getBookingsByClub(@PathVariable Long clubId) {
+backend\src\main\java\com\arenova\client\BookingClient.java:19:    @PostMapping("/api/bookings")
+backend\src\main\java\com\arenova\client\BookingClient.java:24:            @PathVariable("id") Long id,
+backend\src\main\java\com\arenova\client\BookingClient.java:28:    void cancelBooking(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\BookingClient.java:30:    @GetMapping("/api/bookings/{id}")
+backend\src\main\java\com\arenova\client\BookingClient.java:31:    BookingResponseDTO getBooking(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\BookingClient.java:33:    @GetMapping("/api/bookings/user/{userId}")
+backend\src\main\java\com\arenova\client\BookingClient.java:34:    List<BookingResponseDTO> getBookingsByUser(@PathVariable("userId") Long userId);
+backend\src\main\java\com\arenova\client\BookingClient.java:36:    @GetMapping("/api/bookings/club/{clubId}")
+backend\src\main\java\com\arenova\client\BookingClient.java:37:    List<BookingResponseDTO> getBookingsByClub(@PathVariable("clubId") Long clubId);
+backend\src\main\java\com\arenova\client\PaymentClient.java:19:    @PostMapping("/api/payments")
+backend\src\main\java\com\arenova\client\PaymentClient.java:24:            @PathVariable("id") Long id,
+backend\src\main\java\com\arenova\client\PaymentClient.java:28:    PaymentResponseDTO failPayment(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\PaymentClient.java:31:    PaymentResponseDTO refundPayment(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\PaymentClient.java:33:    @GetMapping("/api/payments/{id}")
+backend\src\main\java\com\arenova\client\PaymentClient.java:34:    PaymentResponseDTO getPayment(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\PaymentClient.java:36:    @GetMapping("/api/payments/booking/{bookingId}")
+backend\src\main\java\com\arenova\client\PaymentClient.java:37:    PaymentResponseDTO getPaymentByBooking(@PathVariable("bookingId") Long bookingId);
+backend\src\main\java\com\arenova\client\PaymentClient.java:39:    @GetMapping("/api/payments/user/{userId}")
+backend\src\main\java\com\arenova\client\PaymentClient.java:40:    List<PaymentResponseDTO> getPaymentsByUser(@PathVariable("userId") Long userId);
+backend\src\main\java\com\arenova\client\RentalClient.java:19:    @PostMapping("/api/rentals")
+backend\src\main\java\com\arenova\client\RentalClient.java:22:    @GetMapping("/api/rentals/{id}")
+backend\src\main\java\com\arenova\client\RentalClient.java:23:    RentalOrderResponseDTO getRentalOrder(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\RentalClient.java:25:    @GetMapping("/api/rentals/user/{userId}")
+backend\src\main\java\com\arenova\client\RentalClient.java:26:    List<RentalOrderResponseDTO> getRentalOrdersByUser(@PathVariable("userId") Long userId);
+backend\src\main\java\com\arenova\client\RentalClient.java:28:    @GetMapping("/api/rentals/booking/{bookingId}")
+backend\src\main\java\com\arenova\client\RentalClient.java:29:    RentalOrderResponseDTO getRentalOrderByBooking(@PathVariable("bookingId") Long bookingId);
+backend\src\main\java\com\arenova\client\RentalClient.java:32:    ApiResponse cancelRentalOrder(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\RentalClient.java:35:    RentalOrderResponseDTO markPickedUp(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\RentalClient.java:38:    RentalOrderResponseDTO markReturned(@PathVariable("id") Long id);
+backend\src\main\java\com\arenova\client\SlotClient.java:22:    @GetMapping("/api/slots")
+backend\src\main\java\com\arenova\client\SlotClient.java:27:    @GetMapping("/api/slots/{slotId}")
+backend\src\main\java\com\arenova\client\SlotClient.java:28:    SlotsResponseDTO getSlotById(@PathVariable("slotId") Long slotId);
+backend\src\main\java\com\arenova\client\SlotClient.java:31:    ApiResponse blockSlot(@PathVariable("slotId") Long slotId);
+backend\src\main\java\com\arenova\client\SlotClient.java:34:    ApiResponse unblockSlot(@PathVariable("slotId") Long slotId);
+backend\src\main\java\com\arenova\client\SlotClient.java:37:    ApiResponse bookSlot(@PathVariable("slotId") Long slotId);
+backend\src\main\java\com\arenova\client\SlotClient.java:40:    ApiResponse releaseSlot(@PathVariable("slotId") Long slotId);
+backend\src\main\java\com\arenova\client\SlotClient.java:42:    @PostMapping("/api/slots/generate")
+backend\src\main\java\com\arenova\club\controllers\ClubController.java:27:@RestController
+backend\src\main\java\com\arenova\club\controllers\ClubController.java:36:    @PostMapping
+backend\src\main\java\com\arenova\club\controllers\ClubController.java:49:    @GetMapping
+backend\src\main\java\com\arenova\club\controllers\ClubController.java:66:    @GetMapping("/manager-club")
+backend\src\main\java\com\arenova\club\controllers\ClubController.java:94:    @GetMapping("/nearby")
+backend\src\main\java\com\arenova\club\controllers\ClubManagerController.java:27:@RestController
+backend\src\main\java\com\arenova\club\controllers\ClubManagerController.java:35:    @PostMapping("/api/clubs/{clubId}/manager")
+backend\src\main\java\com\arenova\club\controllers\ClubManagerController.java:37:    public ResponseEntity<?> assignManager(@PathVariable Long clubId,
+backend\src\main\java\com\arenova\club\controllers\ClubManagerController.java:56:    public ResponseEntity<?> unassignManager(@PathVariable Long clubId, Authentication authentication) {
+backend\src\main\java\com\arenova\club\controllers\ClubManagerController.java:70:    @GetMapping("/api/clubs/{clubId}/manager")
+backend\src\main\java\com\arenova\club\controllers\ClubManagerController.java:72:    public ResponseEntity<?> getManagerOfClub(@PathVariable Long clubId) {
+backend\src\main\java\com\arenova\common\exceptionhandling\GlobalExceptionHandler.java:24:@RestControllerAdvice
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:23:@RestController
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:35:	@PostMapping
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:54:	@GetMapping("/{id}")
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:56:	public ResponseEntity<?> getAllCourts(@PathVariable("id") Long id){
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:73:		public ResponseEntity<?> editCourt(@RequestBody CourtEditDTO dto, @PathVariable("id") Long id){
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:88:		@GetMapping("active/{id}")
+backend\src\main\java\com\arenova\court\controllers\CourtController.java:90:		public ResponseEntity<?> getAllActiveCourts(@PathVariable("id") Long id){
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentAvailabilityController.java:19:@RestController
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentAvailabilityController.java:26:    @GetMapping("/availability")
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentAvailabilityController.java:28:            @PathVariable Long clubId,
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:25:@RestController
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:32:    @PostMapping("/clubs/{clubId}/equipment")
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:35:            @PathVariable Long clubId,
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:41:    @GetMapping("/clubs/{clubId}/equipment")
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:42:    public ResponseEntity<List<EquipmentResponseDTO>> getEquipmentByClub(@PathVariable Long clubId) {
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:47:    @GetMapping("/equipment/{id}")
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:48:    public ResponseEntity<EquipmentResponseDTO> getEquipmentById(@PathVariable Long id) {
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:56:            @PathVariable Long id,
+backend\src\main\java\com\arenova\equipment\controllers\EquipmentController.java:64:    public ResponseEntity<ApiResponse> deactivateEquipment(@PathVariable Long id) {
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:24:@RestController
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:31:    @PostMapping
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:39:            @PathVariable Long id,
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:46:    public ResponseEntity<PaymentResponseDTO> failPayment(@PathVariable Long id) {
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:53:    public ResponseEntity<PaymentResponseDTO> refundPayment(@PathVariable Long id) {
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:58:    @GetMapping("/{id}")
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:59:    public ResponseEntity<PaymentResponseDTO> getPayment(@PathVariable Long id) {
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:64:    @GetMapping("/user/{userId}")
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:65:    public ResponseEntity<List<PaymentResponseDTO>> getPaymentsByUser(@PathVariable Long userId) {
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:70:    @GetMapping("/booking/{bookingId}")
+backend\src\main\java\com\arenova\payment\controllers\PaymentController.java:71:    public ResponseEntity<PaymentResponseDTO> getPaymentByBooking(@PathVariable Long bookingId) {
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:24:@RestController
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:31:    @PostMapping
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:37:    @GetMapping("/{id}")
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:38:    public ResponseEntity<RentalOrderResponseDTO> getRentalOrder(@PathVariable Long id) {
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:43:    @GetMapping("/user/{userId}")
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:44:    public ResponseEntity<List<RentalOrderResponseDTO>> getRentalOrdersByUser(@PathVariable Long userId) {
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:49:    @GetMapping("/booking/{bookingId}")
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:50:    public ResponseEntity<RentalOrderResponseDTO> getRentalOrderByBooking(@PathVariable Long bookingId) {
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:56:    public ResponseEntity<ApiResponse> cancelRentalOrder(@PathVariable Long id) {
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:63:    public ResponseEntity<RentalOrderResponseDTO> markPickedUp(@PathVariable Long id) {
+backend\src\main\java\com\arenova\rental\controllers\RentalOrderController.java:70:    public ResponseEntity<RentalOrderResponseDTO> markReturned(@PathVariable Long id) {
+backend\src\main\java\com\arenova\slot\controllers\SlotController.java:18:@RestController
+backend\src\main\java\com\arenova\slot\controllers\SlotController.java:29:    @GetMapping
+backend\src\main\java\com\arenova\slot\controllers\SlotController.java:44:    @GetMapping("/{slotId}")
+backend\src\main\java\com\arenova\slot\controllers\SlotController.java:47:            @PathVariable Long slotId) {
+backend\src\main\java\com\arenova\slot\controllers\SlotController.java:60:            @PathVariable Long slotId) {
+backend\src\main\java\com\arenova\slot\controllers\SlotController.java:75:            @PathVariable Long slotId) {
+backend\src\main\java\com\arenova\user\controllers\AuthController.java:20:@RestController
+backend\src\main\java\com\arenova\user\controllers\AuthController.java:27:    @PostMapping("/register")
+backend\src\main\java\com\arenova\user\controllers\AuthController.java:32:    @PostMapping("/login")
+backend\src\main\java\com\arenova\user\controllers\AuthController.java:38:    @GetMapping("/profile")
+backend\src\main\java\com\arenova\user\controllers\AuthController.java:45:    @GetMapping("/managers")
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:23:@RestController
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:30:    @PostMapping
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:38:            @PathVariable Long id,
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:45:    public ResponseEntity<ApiResponse> cancelBooking(@PathVariable Long id) {
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:50:    @GetMapping("/{id}")
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:51:    public ResponseEntity<BookingResponseDTO> getBooking(@PathVariable Long id) {
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:56:    @GetMapping("/user/{userId}")
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:57:    public ResponseEntity<List<BookingResponseDTO>> getBookingsByUser(@PathVariable Long userId) {
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:62:    @GetMapping("/club/{clubId}")
+services\booking-service\src\main\java\booking_service\booking\controllers\BookingController.java:63:    public ResponseEntity<List<BookingResponseDTO>> getBookingsByClub(@PathVariable Long clubId) {
+services\booking-service\src\main\java\booking_service\clients\PaymentClient.java:17:    @PostMapping("/api/payments")
+services\booking-service\src\main\java\booking_service\clients\PaymentClient.java:22:            @PathVariable("id") Long id,
+services\booking-service\src\main\java\booking_service\clients\PaymentClient.java:26:    PaymentResponseDTO refundPayment(@PathVariable("id") Long id);
+services\booking-service\src\main\java\booking_service\clients\PaymentClient.java:28:    @GetMapping("/api/payments/{id}")
+services\booking-service\src\main\java\booking_service\clients\PaymentClient.java:29:    PaymentResponseDTO getPayment(@PathVariable("id") Long id);
+services\booking-service\src\main\java\booking_service\clients\RentalClient.java:17:    @PostMapping("/api/rentals")
+services\booking-service\src\main\java\booking_service\clients\RentalClient.java:20:    @GetMapping("/api/rentals/{id}")
+services\booking-service\src\main\java\booking_service\clients\RentalClient.java:21:    RentalOrderResponseDTO getRentalOrder(@PathVariable("id") Long id);
+services\booking-service\src\main\java\booking_service\clients\RentalClient.java:24:    ApiResponse cancelRentalOrder(@PathVariable("id") Long id);
+services\booking-service\src\main\java\booking_service\clients\SlotClient.java:14:    @GetMapping("/api/slots/{slotId}")
+services\booking-service\src\main\java\booking_service\clients\SlotClient.java:15:    SlotsResponseDTO getSlotById(@PathVariable("slotId") Long slotId);
+services\booking-service\src\main\java\booking_service\clients\SlotClient.java:18:    ApiResponse bookSlot(@PathVariable("slotId") Long slotId);
+services\booking-service\src\main\java\booking_service\clients\SlotClient.java:21:    ApiResponse releaseSlot(@PathVariable("slotId") Long slotId);
+services\booking-service\src\main\java\booking_service\common\exceptionhandling\GlobalExceptionHandler.java:16:@RestControllerAdvice
+services\payment-service\src\main\java\payment_service\common\exceptionhandling\GlobalExceptionHandler.java:16:@RestControllerAdvice
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:22:@RestController
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:29:    @PostMapping
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:37:            @PathVariable Long id,
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:44:    public ResponseEntity<PaymentResponseDTO> failPayment(@PathVariable Long id) {
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:50:    public ResponseEntity<PaymentResponseDTO> refundPayment(@PathVariable Long id) {
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:55:    @GetMapping("/{id}")
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:56:    public ResponseEntity<PaymentResponseDTO> getPayment(@PathVariable Long id) {
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:61:    @GetMapping("/user/{userId}")
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:62:    public ResponseEntity<List<PaymentResponseDTO>> getPaymentsByUser(@PathVariable Long userId) {
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:67:    @GetMapping("/booking/{bookingId}")
+services\payment-service\src\main\java\payment_service\payment\controllers\PaymentController.java:68:    public ResponseEntity<PaymentResponseDTO> getPaymentByBooking(@PathVariable Long bookingId) {
+services\rental-service\src\main\java\rental_service\common\exceptionhandling\GlobalExceptionHandler.java:17:@RestControllerAdvice
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:22:@RestController
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:29:    @PostMapping
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:35:    @GetMapping("/{id}")
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:36:    public ResponseEntity<RentalOrderResponseDTO> getRentalOrder(@PathVariable Long id) {
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:41:    @GetMapping("/user/{userId}")
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:42:    public ResponseEntity<List<RentalOrderResponseDTO>> getRentalOrdersByUser(@PathVariable Long userId) {
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:47:    @GetMapping("/booking/{bookingId}")
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:48:    public ResponseEntity<RentalOrderResponseDTO> getRentalOrderByBooking(@PathVariable Long bookingId) {
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:54:    public ResponseEntity<ApiResponse> cancelRentalOrder(@PathVariable Long id) {
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:60:    public ResponseEntity<RentalOrderResponseDTO> markPickedUp(@PathVariable Long id) {
+services\rental-service\src\main\java\rental_service\rental\controllers\RentalOrderController.java:66:    public ResponseEntity<RentalOrderResponseDTO> markReturned(@PathVariable Long id) {
+services\slot-service\src\main\java\slot_service\common\exceptionhandling\GlobalExceptionHandler.java:16:@RestControllerAdvice
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:25:@RestController
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:32:    @GetMapping
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:43:    @GetMapping("/{slotId}")
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:45:            @PathVariable Long slotId) {
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:53:            @PathVariable Long slotId) {
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:61:            @PathVariable Long slotId) {
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:69:            @PathVariable Long slotId) {
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:77:            @PathVariable Long slotId) {
+services\slot-service\src\main\java\slot_service\slot\controllers\SlotController.java:83:    @PostMapping("/generate")
